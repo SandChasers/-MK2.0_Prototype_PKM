@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tambah Pasien — Q-CARE</title>
+  <meta name="description" content="Tambahkan pasien baru ke sistem Q-CARE." />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Custom -->
+  <link href="../assets/css/style.css" rel="stylesheet" />
+  <style>
+    .form-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .form-section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-label-qcare {
+      font-weight: 500;
+      color: var(--text-white);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-control-qcare {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      color: var(--text-white);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control-qcare:focus {
+      background: var(--bg-card2);
+      color: var(--text-white);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+      outline: none;
+    }
+
+    .form-control-qcare::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-control-qcare:disabled {
+      background: var(--bg-card2);
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-add-guardian {
+      background: rgba(0, 201, 167, 0.1);
+      border: 1px dashed var(--primary);
+      color: var(--primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .btn-add-guardian:hover {
+      background: rgba(0, 201, 167, 0.2);
+    }
+
+    .guardian-item {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .btn-remove-guardian {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 107, 107, 0.1);
+      border: none;
+      color: var(--danger);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .btn-remove-guardian:hover {
+      background: rgba(255, 107, 107, 0.25);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .form-control-qcare.is-invalid {
+      border-color: var(--danger);
+      background: rgba(255, 107, 107, 0.05);
+    }
+
+    .form-control-qcare.is-invalid:focus {
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15);
+    }
+
+    .add-success {
+      background: rgba(81, 207, 102, 0.1);
+      border: 1px solid rgba(81, 207, 102, 0.3);
+      color: var(--success);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-success.show {
+      display: flex;
+    }
+
+    .btn-submit-qcare {
+      background: var(--primary);
+      color: var(--text-white);
+      border: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit-qcare:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-submit-qcare:disabled {
+      background: var(--text-muted);
+      cursor: not-allowed;
+      opacity: 0.6;
+      transform: none;
+    }
+
+    .btn-reset-qcare {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .btn-reset-qcare:hover {
+      background: var(--border);
+      color: var(--text-white);
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .form-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <div class="page-wrapper">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h1 class="page-title">Tambah Pasien Baru</h1>
+          <p class="page-subtitle">Isi form di bawah untuk mendaftarkan pasien baru ke sistem Q-CARE</p>
+        </div>
+        <a href="dashboard.html" class="btn-back">
+          <i class="bi bi-arrow-left"></i>Kembali ke Dashboard
+        </a>
+      </div>
+
+      <!-- Success Message -->
+      <div class="add-success" id="success-message">
+        <i class="bi bi-check-circle"></i>
+        <span id="success-text">Pasien berhasil ditambahkan!</span>
+      </div>
+
+      <!-- Form -->
+      <form id="add-patient-form" novalidate>
+
+        <!-- IDENTITAS PASIEN -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="bi bi-person-badge"></i>
+            Identitas Pasien
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="nama" class="form-label-qcare">
+                <i class="bi bi-person me-1"></i>Nama Pasien <span style="color: var(--danger);">*</span>
+              </label>
+              <input
+                type="text"
+                id="nama"
+                class="form-control-qcare"
+                placeholder="Contoh: Dio Brando"
+                required
+              />
+              <div class="form-error-msg" id="error-nama">Nama tidak boleh kosong</div>
+            </div>
+
+            <div>
+              <label for="nik" class="form-label-qcare">
+                <i class="bi bi-credit-card me-1"></i>NIK <span style="color: var(--danger);">*</span>
+              </label>
+              <input
+                type="text"
+                id="nik"
+                class="form-control-qcare"
+                placeholder="Contoh: 3201011504870001"
+                maxlength="16"
+                required
+              />
+              <div class="form-error-msg" id="error-nik">NIK harus 16 digit</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="tanggal_lahir" class="form-label-qcare">
+                <i class="bi bi-calendar me-1"></i>Tanggal Lahir <span style="color: var(--danger);">*</span>
+              </label>
+              <input
+                type="date"
+                id="tanggal_lahir"
+                class="form-control-qcare"
+                required
+              />
+              <div class="form-error-msg" id="error-tanggal">Tanggal lahir harus diisi</div>
+            </div>
+
+            <div>
+              <label for="jenis_kelamin" class="form-label-qcare">
+                <i class="bi bi-gender-ambiguous me-1"></i>Jenis Kelamin <span style="color: var(--danger);">*</span>
+              </label>
+              <select id="jenis_kelamin" class="form-control-qcare" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+              <div class="form-error-msg" id="error-jenis">Jenis kelamin harus dipilih</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DATA KESEHATAN -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="bi bi-heart-pulse"></i>
+            Data Kesehatan
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="golongan_darah" class="form-label-qcare">
+                <i class="bi bi-droplet me-1"></i>Golongan Darah <span style="color: var(--danger);">*</span>
+              </label>
+              <select id="golongan_darah" class="form-control-qcare" required>
+                <option value="">-- Pilih Golongan Darah --</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+              <div class="form-error-msg" id="error-darah">Golongan darah harus dipilih</div>
+            </div>
+
+            <div>
+              <label for="alamat" class="form-label-qcare">
+                <i class="bi bi-geo-alt me-1"></i>Alamat <span style="color: var(--danger);">*</span>
+              </label>
+              <input
+                type="text"
+                id="alamat"
+                class="form-control-qcare"
+                placeholder="Contoh: Jl. Merdeka No. 12, Jakarta Pusat"
+                required
+              />
+              <div class="form-error-msg" id="error-alamat">Alamat tidak boleh kosong</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="no_telp" class="form-label-qcare">
+              <i class="bi bi-telephone me-1"></i>No. Telepon <span style="color: var(--danger);">*</span>
+            </label>
+            <input
+              type="tel"
+              id="no_telp"
+              class="form-control-qcare"
+              placeholder="Contoh: 081234567890"
+              required
+            />
+            <div class="form-error-msg" id="error-telp">No. telepon tidak boleh kosong</div>
+          </div>
+        </div>
+
+        <!-- PENANGGUNG JAWAB -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="bi bi-people"></i>
+            Penanggung Jawab (Opsional)
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+            Tambahkan data keluarga atau kontak emergency
+          </p>
+
+          <div id="guardians-container"></div>
+
+          <button type="button" class="btn-add-guardian" onclick="addGuardian()">
+            <i class="bi bi-plus-circle me-1"></i>Tambah Penanggung Jawab
+          </button>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="reset" class="btn-reset-qcare" id="btn-reset">
+            <i class="bi bi-arrow-clockwise"></i>Bersihkan Form
+          </button>
+          <button type="submit" class="btn-submit-qcare" id="btn-submit">
+            <i class="bi bi-check-circle"></i>
+            <span id="submit-text">Simpan Pasien Baru</span>
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/data.js"></script>
+<script>
+  // Initialize theme
+  initTheme();
+
+  // Auth guard
+  requireLogin('../login.html');
+
+  // Inject navbar
+  document.getElementById('navbar-container').innerHTML = renderNavbar('add-patient');
+
+  // Guardian counter
+  let guardianCount = 0;
+
+  /**
+   * Add a guardian input row
+   */
+  function addGuardian() {
+    guardianCount++;
+    const container = document.getElementById('guardians-container');
+    const guardianId = `guardian-${guardianCount}`;
+
+    const guardianHTML = `
+      <div class="guardian-item" id="${guardianId}">
+        <button type="button" class="btn-remove-guardian" onclick="removeGuardian('${guardianId}')">
+          <i class="bi bi-trash"></i>
+        </button>
+
+        <div class="form-row">
+          <div>
+            <label for="g_nama_${guardianCount}" class="form-label-qcare">Nama Penanggung Jawab</label>
+            <input
+              type="text"
+              id="g_nama_${guardianCount}"
+              class="form-control-qcare guardian-nama"
+              placeholder="Contoh: Giorno Giovanna"
+              data-guardian-id="${guardianId}"
+            />
+          </div>
+
+          <div>
+            <label for="g_hubungan_${guardianCount}" class="form-label-qcare">Hubungan</label>
+            <select id="g_hubungan_${guardianCount}" class="form-control-qcare guardian-hubungan"
+              data-guardian-id="${guardianId}">
+              <option value="">-- Pilih Hubungan --</option>
+              <option value="Orang Tua">Orang Tua</option>
+              <option value="Saudara Kandung">Saudara Kandung</option>
+              <option value="Pasangan">Pasangan</option>
+              <option value="Anak">Anak</option>
+              <option value="Teman Dekat">Teman Dekat</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label for="g_telp_${guardianCount}" class="form-label-qcare">No. Telepon</label>
+          <input
+            type="tel"
+            id="g_telp_${guardianCount}"
+            class="form-control-qcare guardian-telp"
+            placeholder="Contoh: 082111111111"
+            data-guardian-id="${guardianId}"
+          />
+        </div>
+      </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', guardianHTML);
+  }
+
+  /**
+   * Remove guardian item
+   */
+  function removeGuardian(guardianId) {
+    document.getElementById(guardianId).remove();
+  }
+
+  /**
+   * Collect guardian data
+   */
+  function getGuardians() {
+    const guardians = [];
+    document.querySelectorAll('[id^="guardian-"]').forEach(item => {
+      const itemId = item.id;
+      const nama = item.querySelector('.guardian-nama').value.trim();
+      const hubungan = item.querySelector('.guardian-hubungan').value.trim();
+      const telp = item.querySelector('.guardian-telp').value.trim();
+
+      if (nama || hubungan || telp) {
+        guardians.push({
+          nama: nama || '-',
+          hubungan: hubungan || '-',
+          no_telp: telp || '-'
+        });
+      }
+    });
+    return guardians;
+  }
+
+  /**
+   * Validate form
+   */
+  function validateForm() {
+    let isValid = true;
+    const errors = {};
+
+    // Clear previous errors
+    document.querySelectorAll('.form-error-msg').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.form-control-qcare').forEach(el => el.classList.remove('is-invalid'));
+
+    // Validate nama
+    const nama = document.getElementById('nama').value.trim();
+    if (!nama) {
+      errors.nama = 'Nama tidak boleh kosong';
+      isValid = false;
+    }
+
+    // Validate NIK
+    const nik = document.getElementById('nik').value.trim();
+    if (!nik || nik.length !== 16 || !/^\d+$/.test(nik)) {
+      errors.nik = 'NIK harus 16 digit angka';
+      isValid = false;
+    }
+
+    // Validate tanggal_lahir
+    const tl = document.getElementById('tanggal_lahir').value;
+    if (!tl) {
+      errors.tanggal = 'Tanggal lahir harus diisi';
+      isValid = false;
+    }
+
+    // Validate jenis_kelamin
+    const jk = document.getElementById('jenis_kelamin').value;
+    if (!jk) {
+      errors.jenis = 'Jenis kelamin harus dipilih';
+      isValid = false;
+    }
+
+    // Validate golongan_darah
+    const gd = document.getElementById('golongan_darah').value;
+    if (!gd) {
+      errors.darah = 'Golongan darah harus dipilih';
+      isValid = false;
+    }
+
+    // Validate alamat
+    const alamat = document.getElementById('alamat').value.trim();
+    if (!alamat) {
+      errors.alamat = 'Alamat tidak boleh kosong';
+      isValid = false;
+    }
+
+    // Validate no_telp
+    const telp = document.getElementById('no_telp').value.trim();
+    if (!telp) {
+      errors.telp = 'No. telepon tidak boleh kosong';
+      isValid = false;
+    }
+
+    // Show errors
+    Object.keys(errors).forEach(key => {
+      const errEl = document.getElementById(`error-${key}`);
+      if (errEl) {
+        errEl.textContent = errors[key];
+        errEl.style.display = 'block';
+        const inputId = key === 'jenis' ? 'jenis_kelamin' : key === 'darah' ? 'golongan_darah' : key === 'tanggal' ? 'tanggal_lahir' : key === 'telp' ? 'no_telp' : key;
+        document.getElementById(inputId).classList.add('is-invalid');
+      }
+    });
+
+    return isValid;
+  }
+
+  /**
+   * Handle form submit
+   */
+  document.getElementById('add-patient-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    if (!validateForm()) {
+      return;
+    }
+
+    // Disable submit button
+    const btn = document.getElementById('btn-submit');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Menyimpan...';
+
+    try {
+      // Get form data
+      const formData = {
+        nama: document.getElementById('nama').value.trim(),
+        nik: document.getElementById('nik').value.trim(),
+        tanggal_lahir: document.getElementById('tanggal_lahir').value,
+        jenis_kelamin: document.getElementById('jenis_kelamin').value,
+        golongan_darah: document.getElementById('golongan_darah').value,
+        alamat: document.getElementById('alamat').value.trim(),
+        no_telp: document.getElementById('no_telp').value.trim(),
+        penanggung_jawab: getGuardians(),
+        riwayat: []
+      };
+
+      // Add patient
+      await addNewPatient(formData);
+
+      // Show success message
+      const successMsg = document.getElementById('success-message');
+      successMsg.classList.add('show');
+      document.getElementById('success-text').textContent = `✓ Pasien ${formData.nama} berhasil ditambahkan!`;
+
+      // Reset form
+      document.getElementById('add-patient-form').reset();
+      document.getElementById('guardians-container').innerHTML = '';
+      guardianCount = 0;
+
+      // Hide success message after 3 seconds
+      setTimeout(() => {
+        successMsg.classList.remove('show');
+      }, 3000);
+
+      // Optionally redirect to dashboard
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 2000);
+
+    } catch (error) {
+      console.error('Error adding patient:', error);
+      alert('Terjadi kesalahan saat menambahkan pasien. Coba lagi.');
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  // Reset button click
+  document.getElementById('btn-reset').addEventListener('click', function() {
+    document.getElementById('guardians-container').innerHTML = '';
+    guardianCount = 0;
+  });
+</script>
+</body>
+</html>

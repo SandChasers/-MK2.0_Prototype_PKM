@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Pasien Dokter — Q-CARE</title>
+  <meta name="description" content="Detail pasien dan form pemeriksaan untuk dokter di Q-CARE." />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Custom -->
+  <link href="../assets/css/style.css" rel="stylesheet" />
+  <style>
+    .patient-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-active);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, rgba(0, 201, 167, 0.05) 0%, rgba(132, 94, 247, 0.05) 100%);
+    }
+
+    .patient-big-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--text-white);
+      flex-shrink: 0;
+    }
+
+    .patient-full-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .patient-badge {
+      display: inline-block;
+      background: rgba(0, 201, 167, 0.12);
+      border: 1px solid rgba(0, 201, 167, 0.2);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .info-item {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      color: var(--text-white);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-top: 32px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .medical-history {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .medical-history .date {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .medical-history .diagnosis {
+      color: var(--text-white);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .medical-history .detail {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .form-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .form-section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-label-qcare {
+      font-weight: 500;
+      color: var(--text-white);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-control-qcare {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      color: var(--text-white);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control-qcare:focus {
+      background: var(--bg-card2);
+      color: var(--text-white);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+      outline: none;
+    }
+
+    .form-control-qcare::placeholder {
+      color: var(--text-muted);
+    }
+
+    textarea.form-control-qcare {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .medicine-item {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .btn-remove-medicine {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 107, 107, 0.1);
+      border: none;
+      color: var(--danger);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-add-medicine {
+      background: rgba(0, 201, 167, 0.1);
+      border: 1px dashed var(--primary);
+      color: var(--primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    .btn-add-medicine:hover {
+      background: rgba(0, 201, 167, 0.2);
+    }
+
+    .btn-submit-exam {
+      background: var(--primary);
+      color: var(--text-white);
+      border: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit-exam:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-submit-exam:disabled {
+      background: var(--text-muted);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .success-message {
+      background: rgba(81, 207, 102, 0.1);
+      border: 1px solid rgba(81, 207, 102, 0.3);
+      color: var(--success);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .success-message.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <div class="page-wrapper">
+    <div class="container" id="main-content" style="display:none;">
+
+      <!-- Back Button -->
+      <div class="d-flex gap-2 mb-4">
+        <a href="doctor-dashboard.html" class="btn-back">
+          <i class="bi bi-arrow-left"></i>Kembali ke Dashboard
+        </a>
+      </div>
+
+      <!-- Success Message -->
+      <div class="success-message" id="success-message">
+        <i class="bi bi-check-circle"></i>
+        <span>Hasil pemeriksaan berhasil disimpan!</span>
+      </div>
+
+      <!-- Patient Header -->
+      <div class="patient-header-card" id="patient-header">
+        <div class="d-flex align-items-center flex-wrap gap-3">
+          <div class="patient-big-avatar" id="patient-avatar">—</div>
+          <div>
+            <h1 class="patient-full-name" id="patient-name">—</h1>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+              <span id="patient-id-badge" class="patient-badge"></span>
+              <span id="patient-gender-badge" class="patient-badge"></span>
+              <span id="patient-blood-badge" class="patient-badge"></span>
+              <span id="patient-age-badge" class="patient-badge"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid mt-4" id="info-grid"></div>
+      </div>
+
+      <!-- Medical History -->
+      <div class="section-title">
+        <i class="bi bi-clock-history"></i>
+        Riwayat Medis
+      </div>
+
+      <div id="medical-history-container">
+        <p style="color: var(--text-muted); text-align: center; padding: 20px;">
+          Tidak ada riwayat medis
+        </p>
+      </div>
+
+      <!-- Examination Form -->
+      <form id="examination-form" novalidate>
+
+        <!-- Section: Pemeriksaan Fisik -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="bi bi-heart-pulse"></i>
+            Pemeriksaan Fisik & Keluhan
+          </div>
+
+          <div>
+            <label for="symptoms" class="form-label-qcare">
+              <i class="bi bi-clipboard-pulse me-1"></i>Keluhan Utama / Gejala <span style="color: var(--danger);">*</span>
+            </label>
+            <textarea
+              id="symptoms"
+              class="form-control-qcare"
+              placeholder="Contoh: Demam tinggi, batuk kering, pilek..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Section: Diagnosis -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="bi bi-file-earmark-medical"></i>
+            Diagnosis
+          </div>
+
+          <div>
+            <label for="diagnosis" class="form-label-qcare">
+              <i class="bi bi-bookmark-check me-1"></i>Diagnosis <span style="color: var(--danger);">*</span>
+            </label>
+            <textarea
+              id="diagnosis"
+              class="form-control-qcare"
+              placeholder="Contoh: ISPA (Infeksi Saluran Pernapasan Atas), eksaserbasi asma..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Section: Rencana Pengobatan -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="bi bi-capsule"></i>
+            Rencana Pengobatan
+          </div>
+
+          <div class="mb-3">
+            <label for="treatment" class="form-label-qcare">
+              <i class="bi bi-stethoscope me-1"></i>Rencana Tindakan / Terapi <span style="color: var(--danger);">*</span>
+            </label>
+            <textarea
+              id="treatment"
+              class="form-control-qcare"
+              placeholder="Contoh: Istirahat cukup, minum banyak air, hindari makanan berminyak..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- Medicines -->
+          <div class="mb-3">
+            <label class="form-label-qcare">
+              <i class="bi bi-prescription2 me-1"></i>Resep Obat
+            </label>
+            <div id="medicines-container"></div>
+            <button type="button" class="btn-add-medicine" onclick="addMedicine()">
+              <i class="bi bi-plus-circle me-1"></i>Tambah Obat
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Permintaan Pemeriksaan Lab -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="bi bi-flask"></i>
+            Permintaan Pemeriksaan Laboratorium
+          </div>
+
+          <div>
+            <label for="lab-requests" class="form-label-qcare">
+              <i class="bi bi-beaker me-1"></i>Pemeriksaan Lab yang Diminta
+            </label>
+            <textarea
+              id="lab-requests"
+              class="form-control-qcare"
+              placeholder="Contoh: Darah lengkap, Tes urinalisis, Tes kimia darah..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Section: Catatan Tambahan -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <i class="bi bi-chat-left-text"></i>
+            Catatan Tambahan
+          </div>
+
+          <div>
+            <label for="notes" class="form-label-qcare">
+              <i class="bi bi-chat-dots me-1"></i>Catatan Doctor
+            </label>
+            <textarea
+              id="notes"
+              class="form-control-qcare"
+              placeholder="Catatan khusus untuk follow-up pasien..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit-exam">
+          <i class="bi bi-check-circle"></i>
+          <span id="submit-text">Simpan Hasil Pemeriksaan</span>
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- Loading state -->
+    <div id="loading-state" class="text-center py-5">
+      <div class="spinner-border" style="color:var(--primary);width:2.5rem;height:2.5rem;" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-3" style="color:var(--text-muted);">Memuat data pasien...</p>
+    </div>
+
+  </div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/data.js"></script>
+<script>
+  // Initialize theme
+  initTheme();
+
+  // Auth guard
+  requireRole('dokter', '../login.html');
+
+  // Inject navbar
+  document.getElementById('navbar-container').innerHTML = renderNavbar('');
+
+  let medicineCount = 0;
+  let patientId = null;
+  let patient = null;
+
+  /**
+   * Add medicine input row
+   */
+  function addMedicine() {
+    medicineCount++;
+    const container = document.getElementById('medicines-container');
+    const medicineId = `medicine-${medicineCount}`;
+
+    const medicineHTML = `
+      <div class="medicine-item" id="${medicineId}">
+        <button type="button" class="btn-remove-medicine" onclick="removeMedicine('${medicineId}')">
+          <i class="bi bi-trash"></i>
+        </button>
+
+        <div class="form-row" style="grid-template-columns: 2fr 1fr 1fr;">
+          <div>
+            <label for="m_nama_${medicineCount}" class="form-label-qcare" style="font-size: 0.85rem;">Nama Obat</label>
+            <input
+              type="text"
+              id="m_nama_${medicineCount}"
+              class="form-control-qcare medicine-nama"
+              placeholder="Contoh: Amoxicillin"
+              data-medicine-id="${medicineId}"
+            />
+          </div>
+
+          <div>
+            <label for="m_dosis_${medicineCount}" class="form-label-qcare" style="font-size: 0.85rem;">Dosis</label>
+            <input
+              type="text"
+              id="m_dosis_${medicineCount}"
+              class="form-control-qcare medicine-dosis"
+              placeholder="Contoh: 500mg"
+              data-medicine-id="${medicineId}"
+            />
+          </div>
+
+          <div>
+            <label for="m_frekuensi_${medicineCount}" class="form-label-qcare" style="font-size: 0.85rem;">Frekuensi</label>
+            <input
+              type="text"
+              id="m_frekuensi_${medicineCount}"
+              class="form-control-qcare medicine-frekuensi"
+              placeholder="Contoh: 3x sehari"
+              data-medicine-id="${medicineId}"
+            />
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <label for="m_durasi_${medicineCount}" class="form-label-qcare" style="font-size: 0.85rem;">Durasi / Catatan</label>
+          <input
+            type="text"
+            id="m_durasi_${medicineCount}"
+            class="form-control-qcare medicine-durasi"
+            placeholder="Contoh: 7 hari, sesudah makan"
+            data-medicine-id="${medicineId}"
+          />
+        </div>
+      </div>
+    `;
+
+    container.insertAdjacentHTML('beforeend', medicineHTML);
+  }
+
+  /**
+   * Remove medicine item
+   */
+  function removeMedicine(medicineId) {
+    document.getElementById(medicineId).remove();
+  }
+
+  /**
+   * Collect medicine data
+   */
+  function getMedicines() {
+    const medicines = [];
+    document.querySelectorAll('[id^="medicine-"]').forEach(item => {
+      const nama = item.querySelector('.medicine-nama').value.trim();
+      const dosis = item.querySelector('.medicine-dosis').value.trim();
+      const frekuensi = item.querySelector('.medicine-frekuensi').value.trim();
+      const durasi = item.querySelector('.medicine-durasi').value.trim();
+
+      if (nama) {
+        medicines.push({
+          nama: nama,
+          dosis: dosis || '-',
+          frekuensi: frekuensi || '-',
+          durasi: durasi || '-'
+        });
+      }
+    });
+    return medicines;
+  }
+
+  /**
+   * Load patient data
+   */
+  async function loadPatient() {
+    const params = new URLSearchParams(window.location.search);
+    patientId = params.get('id');
+
+    if (!patientId) {
+      document.getElementById('loading-state').innerHTML = `
+        <div class="text-danger" style="padding: 40px;">
+          <i class="bi bi-exclamation-circle" style="font-size: 5rem; display: block; margin-bottom: 20px;"></i>
+          <p>ID Pasien tidak ditemukan</p>
+          <a href="doctor-dashboard.html" class="btn-primary-qcare" style="display: inline-block; margin-top: 20px;">
+            Kembali ke Dashboard
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    patient = await getPatientById(patientId);
+    if (!patient) {
+      document.getElementById('loading-state').innerHTML = `
+        <div class="text-danger" style="padding: 40px;">
+          <i class="bi bi-exclamation-circle" style="font-size: 5rem; display: block; margin-bottom: 20px;"></i>
+          <p>Pasien tidak ditemukan</p>
+          <a href="doctor-dashboard.html" class="btn-primary-qcare" style="display: inline-block; margin-top: 20px;">
+            Kembali ke Dashboard
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    // Render patient info
+    renderPatientInfo();
+
+    // Hide loading, show main content
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+  }
+
+  /**
+   * Render patient information
+   */
+  function renderPatientInfo() {
+    const initials = getInitials(patient.nama);
+    const age = calculateAge(patient.tanggal_lahir);
+
+    document.getElementById('patient-avatar').textContent = initials;
+    document.getElementById('patient-name').textContent = patient.nama;
+    
+    document.getElementById('patient-id-badge').innerHTML = `<i class="bi bi-person-vcard me-1"></i>${patient.id}`;
+    document.getElementById('patient-gender-badge').innerHTML = `<i class="bi bi-gender-${patient.jenis_kelamin === 'Laki-laki' ? 'male' : 'female'} me-1"></i>${patient.jenis_kelamin}`;
+    document.getElementById('patient-blood-badge').innerHTML = `<i class="bi bi-droplet me-1"></i>${patient.golongan_darah}`;
+    document.getElementById('patient-blood-badge').style.background = 'rgba(255, 107, 107, 0.12)';
+    document.getElementById('patient-blood-badge').style.borderColor = 'rgba(255, 107, 107, 0.2)';
+    document.getElementById('patient-blood-badge').style.color = 'var(--danger)';
+    document.getElementById('patient-age-badge').innerHTML = `<i class="bi bi-calendar2 me-1"></i>${age} tahun`;
+    document.getElementById('patient-age-badge').style.background = 'rgba(255, 179, 71, 0.1)';
+    document.getElementById('patient-age-badge').style.borderColor = 'rgba(255, 179, 71, 0.2)';
+    document.getElementById('patient-age-badge').style.color = 'var(--accent)';
+
+    // Info grid
+    const infoGrid = document.getElementById('info-grid');
+    infoGrid.innerHTML = `
+      <div class="info-item">
+        <div class="info-label">Tanggal Lahir</div>
+        <div class="info-value">${formatDate(patient.tanggal_lahir)}</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">NIK</div>
+        <div class="info-value">${patient.nik}</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">No. Telepon</div>
+        <div class="info-value">${patient.no_telp}</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Alamat</div>
+        <div class="info-value">${patient.alamat}</div>
+      </div>
+    `;
+
+    // Medical history
+    renderMedicalHistory();
+  }
+
+  /**
+   * Render medical history
+   */
+  function renderMedicalHistory() {
+    const container = document.getElementById('medical-history-container');
+    const history = patient.riwayat || [];
+
+    if (history.length === 0) {
+      container.innerHTML = `
+        <p style="color: var(--text-muted); text-align: center; padding: 20px;">
+          Tidak ada riwayat medis
+        </p>
+      `;
+      return;
+    }
+
+    container.innerHTML = history
+      .sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal))
+      .map(h => `
+        <div class="medical-history">
+          <div class="date"><i class="bi bi-calendar me-1"></i>${formatDate(h.tanggal)}</div>
+          <div class="diagnosis"><strong>Diagnosis:</strong> ${h.diagnosa}</div>
+          <div class="detail"><strong>Tindakan:</strong> ${h.tindakan}</div>
+          <div class="detail"><strong>Dokter:</strong> ${h.dokter}</div>
+        </div>
+      `)
+      .join('');
+  }
+
+  /**
+   * Handle form submit
+   */
+  document.getElementById('examination-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = document.querySelector('.btn-submit-exam');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Menyimpan...';
+
+    try {
+      const examinationData = {
+        date: new Date().toISOString().split('T')[0],
+        doctor: getLoggedUser(),
+        symptoms: document.getElementById('symptoms').value.trim(),
+        diagnosis: document.getElementById('diagnosis').value.trim(),
+        treatment: document.getElementById('treatment').value.trim(),
+        medicines: getMedicines(),
+        labRequests: document.getElementById('lab-requests').value.trim(),
+        notes: document.getElementById('notes').value.trim()
+      };
+
+      // Validasi mandatory fields
+      if (!examinationData.symptoms || !examinationData.diagnosis || !examinationData.treatment) {
+        alert('Keluhan, diagnosis, dan rencana pengobatan harus diisi!');
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        return;
+      }
+
+      // Save examination
+      await addExamination(patientId, examinationData);
+
+      // Show success message
+      const successMsg = document.getElementById('success-message');
+      successMsg.classList.add('show');
+
+      // Reset form
+      document.getElementById('examination-form').reset();
+      document.getElementById('medicines-container').innerHTML = '';
+      medicineCount = 0;
+
+      // Reload patient data
+      patient = await getPatientById(patientId);
+      renderPatientInfo();
+
+      // Redirect after 2 seconds
+      setTimeout(() => {
+        window.location.href = 'doctor-dashboard.html';
+      }, 2000);
+
+    } catch (error) {
+      console.error('Error saving examination:', error);
+      alert('Terjadi kesalahan saat menyimpan hasil pemeriksaan.');
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  // Load patient on page load
+  loadPatient();
+</script>
+</body>
+</html>

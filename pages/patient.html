@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Pasien — Q-CARE</title>
+  <meta name="description" content="Rekam medis dan riwayat kunjungan pasien di sistem Q-CARE." />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Custom -->
+  <link href="../assets/css/style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <div class="page-wrapper">
+    <div class="container" id="main-content" style="display:none;">
+
+      <!-- Back + Actions Bar -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <a href="scan.html" class="btn-back" id="btn-back">
+          <i class="bi bi-arrow-left"></i>Kembali ke Scan
+        </a>
+        <div class="d-flex gap-3 align-items-center flex-wrap">
+          <div id="referral-status-badge" style="display:none;background:rgba(81, 207, 102, 0.15);border:1px solid rgba(81, 207, 102, 0.3);color:#51CF66;padding:8px 16px;border-radius:var(--radius-sm);font-size:0.9rem;font-weight:500;display:flex;align-items:center;gap:6px;">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Sudah Diperiksa Dokter</span>
+          </div>
+          <button class="btn-send" id="btn-send-doctor" onclick="openSendModal()">
+            <i class="bi bi-send-fill"></i>
+            Kirim ke Dokter
+          </button>
+          <button class="btn-send" id="btn-delete-patient" onclick="deletePatientConfirm()" style="background:rgba(255,107,107,0.12);border:1px solid rgba(255,107,107,0.3);color:var(--danger);">
+            <i class="bi bi-trash"></i>
+            Hapus
+          </button>
+        </div>
+      </div>
+
+      <!-- Patient Header -->
+      <div class="patient-header-card" id="patient-header">
+        <div class="d-flex align-items-center flex-wrap gap-3">
+          <div class="patient-big-avatar" id="patient-avatar">—</div>
+          <div>
+            <h1 class="patient-full-name" id="patient-name">—</h1>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+              <span id="patient-id-badge" class="patient-badge" style="background:rgba(132,94,247,0.12);border-color:rgba(132,94,247,0.2);color:#A78BFA;"></span>
+              <span id="patient-gender-badge" class="patient-badge"></span>
+              <span id="patient-blood-badge" class="patient-badge" style="background:rgba(255,107,107,0.1);border-color:rgba(255,107,107,0.2);color:var(--danger);"></span>
+              <span id="patient-age-badge" class="patient-badge" style="background:rgba(255,179,71,0.1);border-color:rgba(255,179,71,0.2);color:var(--accent);"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid mt-4" id="info-grid"></div>
+      </div>
+
+      <!-- QR Code Section -->
+      <div class="qcare-table-wrap" style="text-align:center;padding:30px;">
+        <div style="margin-bottom:20px;">
+          <h3 style="font-size:1rem;margin-bottom:12px;color:var(--text-white);">
+            <i class="bi bi-qr-code me-2" style="color:var(--primary);"></i>
+            QR Code Pasien
+          </h3>
+          <p style="color:var(--text-muted);font-size:0.85rem;">Scan untuk membuka profil pasien</p>
+        </div>
+        <div id="qrcode-container" style="display:inline-block;padding:20px;background:white;border-radius:12px;"></div>
+        <div style="margin-top:16px;">
+          <button class="btn-send" onclick="downloadQRCode()" style="padding:10px 20px;font-size:0.9rem;">
+            <i class="bi bi-download me-1"></i>Download QR Code
+          </button>
+        </div>
+      </div>
+
+      <!-- Caregiver / Penanggung Jawab Table -->
+      <div class="qcare-table-wrap">
+        <div class="table-header">
+          <span class="table-title">
+            <i class="bi bi-person-check me-2" style="color:var(--secondary);"></i>
+            Penanggung Jawab Pasien
+          </span>
+          <span class="table-badge" id="caregiver-count-badge">— orang</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="qcare-table" id="caregiver-table">
+            <thead>
+              <tr>
+                <th>Nama Penanggung Jawab</th>
+                <th>Hubungan</th>
+                <th>Nomor Telepon</th>
+              </tr>
+            </thead>
+            <tbody id="caregiver-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Medical History Table -->
+      <div class="qcare-table-wrap">
+        <div class="table-header">
+          <span class="table-title">
+            <i class="bi bi-journal-medical me-2" style="color:var(--primary);"></i>
+            Riwayat Rekam Medis
+          </span>
+          <span class="table-badge" id="history-count-badge">— kunjungan</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="qcare-table" id="history-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Diagnosa</th>
+                <th>Tindakan</th>
+                <th>Dokter</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Doctor Examination Results -->
+      <div class="qcare-table-wrap" id="doctor-results-section" style="display:none;">
+        <div class="table-header">
+          <span class="table-title">
+            <i class="bi bi-stethoscope me-2" style="color:#51CF66;"></i>
+            Hasil Pemeriksaan Dokter
+          </span>
+          <span class="table-badge" id="exam-status-badge" style="background:rgba(81, 207, 102, 0.15);color:#51CF66;border:1px solid rgba(81, 207, 102, 0.3);">✓ Selesai</span>
+        </div>
+        <div id="doctor-results-container">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Loading state -->
+    <div class="container" id="loading-state">
+      <div class="text-center py-5 mt-5">
+        <div class="spinner-border" style="color:var(--primary);width:3rem;height:3rem;" role="status"></div>
+        <p class="mt-3" style="color:var(--text-muted);">Memuat rekam medis...</p>
+      </div>
+    </div>
+
+    <!-- Not found state -->
+    <div class="container" id="not-found-state" style="display:none;">
+      <div class="empty-state mt-5">
+        <i class="bi bi-person-x-fill"></i>
+        <h2 style="font-size:1.4rem;margin-bottom:12px;">Pasien Tidak Ditemukan</h2>
+        <p>ID pasien "<strong id="not-found-id"></strong>" tidak ada dalam sistem.</p>
+        <a href="scan.html" class="btn-primary-qcare mt-4 d-inline-flex" style="padding:12px 28px;">
+          <i class="bi bi-arrow-left me-2"></i>Coba Scan Lagi
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MODAL — Kirim ke Dokter
+  ══════════════════════════════════════ -->
+  <div class="modal fade" id="sendDoctorModal" tabindex="-1" aria-labelledby="sendModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- STEP 1: Select Doctor -->
+        <div id="modal-step-1">
+          <div class="modal-header">
+            <h2 class="modal-title" id="sendModalLabel" style="font-size:1.1rem;">
+              <i class="bi bi-send-fill me-2" style="color:var(--secondary);"></i>
+              Kirim Rekam Medis ke Dokter
+            </h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
+              Pilih dokter yang akan menerima rekam medis pasien
+              <strong style="color:var(--text-white);" id="modal-patient-name">—</strong>.
+            </p>
+
+            <div class="mb-3">
+              <label class="form-label-qcare">Pilih Dokter</label>
+              <select id="doctor-select" class="form-control-qcare" style="cursor:pointer;">
+                <option value="">— Pilih dokter —</option>
+                <option>Dr. Shou Tucker</option>
+                <option>dr. Anisa Rahmawati, Sp.JP</option>
+                <option>dr. Hendra Pratama, Sp.PD</option>
+                <option>dr. Sari Dewi, Sp.PD</option>
+                <option>dr. Fajar Nugraha, Sp.PD</option>
+                <option>dr. Rika Amalia, Sp.PD</option>
+                <option>dr. Teguh Wijaya, Sp.P</option>
+                <option>dr. Indah Kurnia, Sp.KK</option>
+                <option>dr. Bambang Setiawan, Sp.OT</option>
+                <option>dr. Yuli Santoso, Sp.S</option>
+                <option>dr. Putri Handayani, Sp.M</option>
+              </select>
+            </div>
+
+            <div class="mb-0">
+              <label class="form-label-qcare">Catatan Tambahan (opsional)</label>
+              <textarea id="doctor-note" class="form-control-qcare" rows="3"
+                placeholder="Tulis catatan untuk dokter..." style="resize:none;"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-back" data-bs-dismiss="modal" style="border-radius:10px;padding:10px 20px;">
+              Batal
+            </button>
+            <button type="button" class="btn-send" id="btn-confirm-send" onclick="confirmSend()">
+              <span id="send-spinner" class="spinner-border spinner-border-sm" style="display:none;"></span>
+              <i class="bi bi-send-fill" id="send-icon"></i>
+              Kirim Sekarang
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Success -->
+        <div id="modal-step-2" style="display:none;">
+          <div class="modal-body text-center py-4">
+            <div class="success-animation">✓</div>
+            <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;">Data Berhasil Dikirim!</h3>
+            <p id="success-msg" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:24px;"></p>
+
+            <div id="send-receipt" class="send-receipt-container"></div>
+          </div>
+          <div class="modal-footer justify-content-center">
+            <button type="button" class="btn-primary-qcare" data-bs-dismiss="modal" style="padding:12px 28px;">
+              <i class="bi bi-check-circle-fill"></i>
+              Selesai
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/data.js"></script>
+<script>
+  // Initialize theme
+  initTheme();
+  
+  requireLogin('../login.html');
+  document.getElementById('navbar-container').innerHTML = renderNavbar('');
+
+  const patientId = getUrlParam('id');
+  let currentPatient = null;
+  let sendModal = null;
+
+  async function initPage() {
+    if (!patientId) { showNotFound(); return; }
+
+    const patient = await getPatientById(patientId.toUpperCase());
+
+    if (!patient) { showNotFound(patientId); return; }
+
+    currentPatient = patient;
+    addRecentScan(patient);
+    renderPatient(patient);
+
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('main-content').style.display = '';
+
+    sendModal = new bootstrap.Modal(document.getElementById('sendDoctorModal'));
+  }
+
+  function showNotFound(id = '') {
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('not-found-id').textContent = id;
+    document.getElementById('not-found-state').style.display = 'block';
+  }
+
+  function renderPatient(p) {
+    const age = calculateAge(p.tanggal_lahir);
+    const initials = getInitials(p.nama);
+
+    // Title
+    document.title = `${p.nama} — Q-CARE`;
+
+    // Avatar & Name
+    document.getElementById('patient-avatar').textContent = initials;
+    document.getElementById('patient-name').textContent = p.nama;
+
+    // Badges
+    document.getElementById('patient-id-badge').textContent = `🆔 ${p.id}`;
+    document.getElementById('patient-gender-badge').textContent =
+      (p.jenis_kelamin === 'Laki-laki' ? '♂ ' : '♀ ') + p.jenis_kelamin;
+    document.getElementById('patient-blood-badge').textContent = `🩸 Gol. ${p.golongan_darah}`;
+    document.getElementById('patient-age-badge').textContent = `📅 ${age} tahun`;
+
+    // Info grid
+    document.getElementById('info-grid').innerHTML = [
+      renderInfoItem('NIK', p.nik),
+      renderInfoItem('Tanggal Lahir', formatDate(p.tanggal_lahir)),
+      renderInfoItem('Alamat', p.alamat),
+      renderInfoItem('No. Telepon', p.no_telp),
+      renderInfoItem('Total Kunjungan', `${p.riwayat.length} kali`),
+      renderInfoItem('Kunjungan Terakhir', p.riwayat.length > 0
+        ? formatDate(p.riwayat.sort((a,b) => new Date(b.tanggal)-new Date(a.tanggal))[0].tanggal)
+        : '-'),
+    ].join('');
+
+    // Generate QR Code
+    const patientUrl = `https://sandchasers.github.io/MK1.5_Prototype_PKM/pages/patient.html?id=${p.id}`;
+    generateQRCode(patientUrl, 'qrcode-container');
+
+    // Caregiver table
+    const caregiverCount = p.penanggung_jawab ? p.penanggung_jawab.length : 0;
+    document.getElementById('caregiver-count-badge').textContent = `${caregiverCount} ${caregiverCount === 1 ? 'orang' : 'orang'}`;
+    document.getElementById('caregiver-tbody').innerHTML = renderCaregiverTable(p.penanggung_jawab || []);
+
+    // History table
+    document.getElementById('history-count-badge').textContent = `${p.riwayat.length} kunjungan`;
+    document.getElementById('history-tbody').innerHTML = renderHistoryTable(p.riwayat);
+
+    // Render Doctor Examination Results
+    renderDoctorExaminations(p.id);
+
+    // Modal
+    document.getElementById('modal-patient-name').textContent = p.nama;
+
+    // Show delete button only for newly added patients (from localStorage)
+    const newPatients = getNewPatientsFromStorage();
+    const isNewPatient = newPatients.some(np => np.id === p.id);
+    const deleteBtn = document.getElementById('btn-delete-patient');
+    deleteBtn.style.display = isNewPatient ? '' : 'none';
+  }
+
+  async function renderDoctorExaminations(patientId) {
+    try {
+      const examinations = getExaminations(patientId);
+      const section = document.getElementById('doctor-results-section');
+      const container = document.getElementById('doctor-results-container');
+      const statusBadge = document.getElementById('referral-status-badge');
+
+      if (!examinations || examinations.length === 0) {
+        section.style.display = 'none';
+        statusBadge.style.display = 'none';
+        return;
+      }
+
+      // Show status badge
+      statusBadge.style.display = 'flex';
+      section.style.display = 'block';
+      
+      // Sort by date, newest first
+      const sortedExams = [...examinations].sort((a, b) => 
+        new Date(b.date) - new Date(a.date)
+      );
+
+      const examsHTML = sortedExams.map(exam => `
+        <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px;">
+          
+          <!-- Header -->
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+            <span>
+              <strong style="color:var(--text-white);">${exam.doctor}</strong>
+              <span style="color:var(--text-muted);margin-left:8px;">${formatDateShort(exam.date)}</span>
+            </span>
+            <span style="background:rgba(81, 207, 102, 0.15);color:#51CF66;padding:4px 8px;border-radius:4px;font-size:0.75rem;font-weight:500;">Hasil Pemeriksaan</span>
+          </div>
+
+          <!-- Symptoms -->
+          <div style="margin-bottom:12px;">
+            <span style="color:var(--text-muted);font-size:0.85rem;">Keluhan / Gejala</span>
+            <div style="color:var(--text-white);margin-top:4px;">${exam.symptoms}</div>
+          </div>
+
+          <!-- Diagnosis -->
+          <div style="margin-bottom:12px;">
+            <span style="color:var(--text-muted);font-size:0.85rem;">Diagnosis</span>
+            <div style="color:var(--primary);font-weight:600;margin-top:4px;">${exam.diagnosis}</div>
+          </div>
+
+          <!-- Treatment -->
+          <div style="margin-bottom:12px;">
+            <span style="color:var(--text-muted);font-size:0.85rem;">Rencana Pengobatan</span>
+            <div style="color:var(--text-white);margin-top:4px;">${exam.treatment}</div>
+          </div>
+
+          <!-- Medicines -->
+          ${exam.medicines && exam.medicines.length > 0 ? `
+            <div style="margin-bottom:12px;">
+              <span style="color:var(--text-muted);font-size:0.85rem;">Resep Obat</span>
+              <div style="margin-top:6px;">
+                ${exam.medicines.map(med => `
+                  <div style="background:rgba(0, 201, 167, 0.08);padding:8px;border-radius:4px;margin-bottom:6px;font-size:0.9rem;">
+                    <strong>${med.nama}</strong> - ${med.dosis} × ${med.frekuensi}
+                    <div style="color:var(--text-muted);font-size:0.85rem;">${med.durasi}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Lab Requests -->
+          ${exam.labRequests ? `
+            <div style="margin-bottom:12px;">
+              <span style="color:var(--text-muted);font-size:0.85rem;">Permintaan Pemeriksaan Lab</span>
+              <div style="color:var(--text-white);margin-top:4px;">${exam.labRequests}</div>
+            </div>
+          ` : ''}
+
+          <!-- Notes -->
+          ${exam.notes ? `
+            <div style="background:rgba(255, 179, 71, 0.08);padding:10px;border-radius:4px;border-left:3px solid var(--accent);">
+              <span style="color:var(--accent);font-size:0.85rem;font-weight:500;">Catatan Dokter:</span>
+              <div style="color:var(--text-white);margin-top:4px;font-size:0.9rem;">${exam.notes}</div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+
+      container.innerHTML = examsHTML;
+    } catch (error) {
+      console.error('Error rendering examinations:', error);
+    }
+  }
+
+  function openSendModal() {
+    if (!sendModal) return;
+    // Reset to step 1
+    document.getElementById('modal-step-1').style.display = '';
+    document.getElementById('modal-step-2').style.display = 'none';
+    document.getElementById('doctor-select').value = '';
+    document.getElementById('doctor-note').value = '';
+    sendModal.show();
+  }
+
+  function downloadQRCode() {
+    const qrcodeElement = document.querySelector('#qrcode-container img');
+    if (!qrcodeElement) {
+      showToast('QR Code belum selesai dibuat', 'error');
+      return;
+    }
+    
+    const link = document.createElement('a');
+    link.href = qrcodeElement.src;
+    link.download = `QR-${currentPatient.id}-${currentPatient.nama.replace(/\s+/g, '_')}.png`;
+    link.click();
+    showToast('QR Code berhasil diunduh', 'success');
+  }
+
+  function confirmSend() {
+    const doctor = document.getElementById('doctor-select').value;
+    if (!doctor) {
+      showToast('Pilih dokter terlebih dahulu.', 'error');
+      return;
+    }
+
+    // Loading
+    const spinner = document.getElementById('send-spinner');
+    const icon    = document.getElementById('send-icon');
+    const btn     = document.getElementById('btn-confirm-send');
+    spinner.style.display = '';
+    icon.style.display = 'none';
+    btn.disabled = true;
+
+    // Create referral to doctor
+    const note = document.getElementById('doctor-note').value.trim();
+    createReferral(currentPatient.id, doctor, note).then(referral => {
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        icon.style.display = '';
+        btn.disabled = false;
+
+        // Switch to success step
+        document.getElementById('modal-step-1').style.display = 'none';
+        document.getElementById('modal-step-2').style.display = '';
+
+        const now  = new Date().toLocaleString('id-ID', {
+          day: '2-digit', month: 'long', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+
+        document.getElementById('success-msg').textContent =
+          `Rekam medis ${currentPatient.nama} telah berhasil dikirimkan ke ${doctor}.`;
+
+        document.getElementById('send-receipt').innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="color:var(--text-muted);">Pasien</span>
+            <span style="font-weight:600;">${currentPatient.nama}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="color:var(--text-muted);">ID Pasien</span>
+            <span style="color:var(--primary);font-weight:600;">${currentPatient.id}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="color:var(--text-muted);">Dikirim ke</span>
+            <span style="font-weight:600;">${doctor}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <span style="color:var(--text-muted);">Waktu</span>
+            <span>${now}</span>
+          </div>
+          ${note ? `<div style="border-top:1px solid var(--border);padding-top:8px;margin-top:8px;">
+            <span style="color:var(--text-muted);">Catatan:</span>
+            <span style="margin-left:8px;">${note}</span></div>` : ''}
+        `;
+
+        showToast(`Data dikirim ke ${doctor}`, 'success');
+      }, 1200);
+    }).catch(error => {
+      spinner.style.display = 'none';
+      icon.style.display = '';
+      btn.disabled = false;
+      showToast('Gagal mengirim data. Coba lagi.', 'error');
+      console.error('Error creating referral:', error);
+    });
+  }
+
+  function deletePatientConfirm() {
+    if (!currentPatient) return;
+    
+    const confirmDelete = confirm(
+      `Apakah Anda yakin ingin menghapus pasien "${currentPatient.nama}" (${currentPatient.id})?\n\n` +
+      'Data pasien dan semua riwayat akan dihapus permanen dari sistem.'
+    );
+
+    if (!confirmDelete) return;
+
+    // Show loading state
+    const btn = document.getElementById('btn-delete-patient');
+    const originalHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Menghapus...';
+
+    deletePatient(currentPatient.id).then(() => {
+      showToast(`Pasien ${currentPatient.nama} berhasil dihapus`, 'success');
+      
+      // Redirect to scan page after 1.5 seconds
+      setTimeout(() => {
+        window.location.href = 'scan.html';
+      }, 1500);
+    }).catch(error => {
+      console.error('Error deleting patient:', error);
+      showToast('Gagal menghapus pasien. Coba lagi.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = originalHTML;
+    });
+  }
+
+  initPage();
+</script>
+</body>
+</html>

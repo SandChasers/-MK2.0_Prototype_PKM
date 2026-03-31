@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-CARE — Sistem QR Rekam Medis Digital</title>
+  <meta name="description"
+    content="Q-CARE adalah sistem rekam medis berbasis QR Code yang mempercepat akses data pasien di rumah sakit secara real-time." />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Custom -->
+  <link href="assets/css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════
+     SECTION 1 — HERO 
+════════════════════════════════════════════ -->
+  <section class="hero-section" id="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- LEFT: Copy -->
+        <div class="col-lg-6 col-12" data-aos="fade-right">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            SISTEM AKTIF & SIAP DIGUNAKAN
+          </div>
+
+          <h1 class="hero-title">
+            Rekam Medis<br />
+            Lebih Cepat dengan<br />
+            <span class="highlight">Q-Care</span>
+          </h1>
+
+          <p class="hero-desc">
+            Rancang Bangun Sistem QR Code Terintegrasi Berbasis web apps untuk Akses Informasi Rekam Medis Pasien secara Real Time.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a href="login.html" class="btn-primary-qcare" id="btn-hero-login">
+              <i class="bi bi-shield-lock-fill"></i>
+              Login Petugas
+            </a>
+            <a href="#features" class="btn-outline-qcare" id="btn-hero-features">
+              <i class="bi bi-play-circle"></i>
+              Pelajari Lebih Lanjut
+            </a>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="stat-chips mt-5">
+            <span class="stat-chip"><i class="bi bi-shield-check me-1"></i>Data Aman</span>
+            <span class="stat-chip"><i class="bi bi-lightning-charge me-1"></i>Akses Instan</span>
+            <span class="stat-chip"><i class="bi bi-people me-1"></i>Multi Petugas</span>
+            <span class="stat-chip"><i class="bi bi-phone me-1"></i>Mobile Friendly</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: QR Visual -->
+        <div class="col-lg-6 col-12 hero-visual text-center">
+          <div class="qr-card mx-auto">
+
+            <!-- Scan rings -->
+            <div style="position:relative; display:inline-block;">
+              <div class="scan-ring"></div>
+              <div class="scan-ring"></div>
+
+              <!-- QR Code mock -->
+              <div class="qr-img mx-auto mb-3">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+                  style="width:100%;height:100%;padding:12px;">
+                  <!-- Top-left finder -->
+                  <rect x="10" y="10" width="60" height="60" rx="6" fill="#0A0E1A" />
+                  <rect x="18" y="18" width="44" height="44" rx="4" fill="white" />
+                  <rect x="26" y="26" width="28" height="28" rx="3" fill="#0A0E1A" />
+                  <!-- Top-right finder -->
+                  <rect x="130" y="10" width="60" height="60" rx="6" fill="#0A0E1A" />
+                  <rect x="138" y="18" width="44" height="44" rx="4" fill="white" />
+                  <rect x="146" y="26" width="28" height="28" rx="3" fill="#0A0E1A" />
+                  <!-- Bottom-left finder -->
+                  <rect x="10" y="130" width="60" height="60" rx="6" fill="#0A0E1A" />
+                  <rect x="18" y="138" width="44" height="44" rx="4" fill="white" />
+                  <rect x="26" y="146" width="28" height="28" rx="3" fill="#0A0E1A" />
+                  <!-- Data modules (random pattern) -->
+                  <rect x="82" y="10" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="96" y="10" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="110" y="10" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="82" y="24" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="96" y="24" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="82" y="38" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="110" y="38" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="82" y="52" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="96" y="52" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="110" y="52" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <!-- Bottom-right data -->
+                  <rect x="82" y="80" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="96" y="80" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="110" y="80" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="124" y="80" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="138" y="80" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="152" y="80" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="166" y="80" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="180" y="80" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="10" y="80" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="24" y="80" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="38" y="80" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="52" y="80" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="66" y="80" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <!-- Central rows -->
+                  <rect x="82" y="96" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="96" y="96" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="138" y="96" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="152" y="96" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="166" y="96" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="10" y="96" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="38" y="96" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="66" y="96" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="82" y="112" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="110" y="112" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="124" y="112" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="166" y="112" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="180" y="112" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="24" y="112" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="52" y="112" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <!-- Bottom rows -->
+                  <rect x="82" y="138" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="96" y="138" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="110" y="138" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="124" y="138" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="138" y="138" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="152" y="138" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="166" y="138" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="180" y="138" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="82" y="152" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="124" y="152" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="166" y="152" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="82" y="166" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="96" y="166" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="138" y="166" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="152" y="166" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="180" y="166" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="82" y="180" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="110" y="180" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="124" y="180" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <rect x="152" y="180" width="10" height="10" rx="2" fill="#0A0E1A" />
+                  <rect x="166" y="180" width="10" height="10" rx="2" fill="#00C9A7" />
+                  <!-- Scan line animation -->
+                  <line x1="10" y1="100" x2="190" y2="100" stroke="#00C9A7" stroke-width="2" opacity="0.5">
+                    <animate attributeName="y1" values="10;190;10" dur="2.5s" repeatCount="indefinite" />
+                    <animate attributeName="y2" values="10;190;10" dur="2.5s" repeatCount="indefinite" />
+                  </line>
+                </svg>
+              </div>
+            </div>
+
+            <div class="qr-id">Contoh Nomor Pasien</div>
+            <div class="qr-info">Contoh Nama Pasien</div>
+
+            <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
+              <span
+                style="width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block;animation:pulse-dot 1.5s ease-in-out infinite;"></span>
+              <span style="font-size:0.78rem;color:var(--text-muted);">Terverifikasi · Siap Scan</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+     SECTION 2 — FEATURES 
+════════════════════════════════════════════ -->
+  <section class="features-section" id="features">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="row mb-5">
+        <div class="col-lg-7">
+          <div class="section-label">FITUR UNGGULAN</div>
+          <h2 class="section-title">Mengapa <span style="color:var(--primary)">Q-CARE</span>?</h2>
+          <p class="section-desc">
+            Dirancang untuk mempercepat layanan kesehatan dengan teknologi QR Code yang mudah
+            diimplementasikan tanpa infrastruktur rumit.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Feature Cards -->
+        <div class="col-lg-8">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="feature-card h-100">
+                <div class="feature-icon fi-teal"><i class="bi bi-qr-code-scan"></i></div>
+                <h3 class="feature-title">Scan QR Instant</h3>
+                <p class="feature-text">
+                  Petugas cukup scan QR dari kartu pasien untuk mengakses seluruh rekam medis dalam hitungan detik.
+                  Tidak perlu input manual lagi.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="feature-card h-100">
+                <div class="feature-icon fi-purple"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h3 class="feature-title">Akses Real-time</h3>
+                <p class="feature-text">
+                  Data pasien tersedia secara real-time. Riwayat kunjungan, diagnosa, dan tindakan
+                  langsung tampil terurut dan lengkap.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="feature-card h-100">
+                <div class="feature-icon fi-amber"><i class="bi bi-send-fill"></i></div>
+                <h3 class="feature-title">Kirim ke Dokter</h3>
+                <p class="feature-text">
+                  Teruskan data rekam medis pasien ke dokter yang bertugas hanya dengan satu klik.
+                  Notifikasi otomatis terkirim.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="feature-card h-100">
+                <div class="feature-icon fi-red"><i class="bi bi-shield-lock-fill"></i></div>
+                <h3 class="feature-title">Aman & Terproteksi</h3>
+                <p class="feature-text">
+                  Akses data pasien hanya untuk petugas terautentikasi. Setiap akses tercatat
+                  untuk keperluan audit keamanan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flow Steps -->
+        <div class="col-lg-4">
+          <div class="feature-card h-100">
+            <h3 class="feature-title mb-4">Alur Penggunaan</h3>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <div class="flow-num">1</div>
+                <div class="flow-content">
+                  <div class="flow-title">Login Petugas</div>
+                  <div class="flow-desc">Masuk dengan akun petugas RS yang terdaftar</div>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-num">2</div>
+                <div class="flow-content">
+                  <div class="flow-title">Scan QR Pasien</div>
+                  <div class="flow-desc">Arahkan kamera ke QR Code kartu pasien</div>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-num">3</div>
+                <div class="flow-content">
+                  <div class="flow-title">Lihat Rekam Medis</div>
+                  <div class="flow-desc">Data langsung tampil, termasuk riwayat kunjungan</div>
+                </div>
+              </div>
+              <div class="flow-step">
+                <div class="flow-num">4</div>
+                <div class="flow-content">
+                  <div class="flow-title">Kirim ke Dokter</div>
+                  <div class="flow-desc">Forward data ke dokter yang bertugas</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <a href="login.html" class="btn-primary-qcare w-100 justify-content-center" id="btn-features-login">
+                <i class="bi bi-arrow-right-circle-fill"></i>
+                Mulai Sekarang
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer note -->
+      <div class="text-center mt-5">
+        <p style="color:var(--text-muted);font-size:0.85rem;">
+          &copy; 2026 Q-CARE — Prototype Sistem RM Berbasis QR. Pembuat Terkena Demam Kuda. 
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script>
+    // Initialize theme
+    initTheme();
+  </script>
+</body>
+
+</html>

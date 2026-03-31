@@ -1,0 +1,191 @@
+[
+  {
+    "id": "P001",
+    "nama": "Dio Brando",
+    "nik": "3201011504870001",
+    "tanggal_lahir": "1987-04-15",
+    "jenis_kelamin": "Laki-laki",
+    "golongan_darah": "O+",
+    "alamat": "Jl. Merdeka No. 12, Jakarta Pusat",
+    "no_telp": "081234567890",
+    "penanggung_jawab": [
+      {
+        "nama": "Giorno Giovanna",
+        "hubungan": "Saudara Kandung",
+        "no_telp": "082111111111"
+      },
+      {
+        "nama": "Bucciarati Leone",
+        "hubungan": "Teman Dekat",
+        "no_telp": "082222222222"
+      }
+    ],
+    "riwayat": [
+      {
+        "tanggal": "2025-12-10",
+        "diagnosa": "Hipertensi Grade II",
+        "tindakan": "Pemberian obat antihipertensi, edukasi pola makan",
+        "dokter": "dr. Anisa Rahmawati, Sp.JP"
+      },
+      {
+        "tanggal": "2025-09-03",
+        "diagnosa": "Diabetes Mellitus Tipe 2",
+        "tindakan": "Terapi insulin, pantau gula darah",
+        "dokter": "dr. Hendra Pratama, Sp.PD"
+      },
+      {
+        "tanggal": "2025-05-20",
+        "diagnosa": "ISPA (Infeksi Saluran Pernapasan Atas)",
+        "tindakan": "Pemberian antibiotik dan antipiretik",
+        "dokter": "dr. Sari Dewi, Sp.PD"
+      }
+    ]
+  },
+  {
+    "id": "P002",
+    "nama": "Ada Wong",
+    "nik": "3271025508920002",
+    "tanggal_lahir": "1992-08-15",
+    "jenis_kelamin": "Perempuan",
+    "golongan_darah": "A+",
+    "alamat": "Jl. Sudirman No. 45, Bandung",
+    "no_telp": "082345678901",
+    "penanggung_jawab": [
+      {
+        "nama": "Jack Krauser",
+        "hubungan": "Ayah Kandung",
+        "no_telp": "082333333333"
+      }
+    ],
+    "riwayat": [
+      {
+        "tanggal": "2026-01-15",
+        "diagnosa": "Gastritis Akut",
+        "tindakan": "Pemberian antasida dan proton pump inhibitor",
+        "dokter": "dr. Fajar Nugraha, Sp.PD"
+      },
+      {
+        "tanggal": "2025-11-22",
+        "diagnosa": "Anemia Defisiensi Besi",
+        "tindakan": "Suplementasi zat besi, konsultasi gizi",
+        "dokter": "dr. Rika Amalia, Sp.PD"
+      }
+    ]
+  },
+  {
+    "id": "P003",
+    "nama": "Leon Kennedy",
+    "nik": "3374011201850003",
+    "tanggal_lahir": "1985-01-12",
+    "jenis_kelamin": "Laki-laki",
+    "golongan_darah": "B+",
+    "alamat": "Jl. Diponegoro No. 78, Surabaya",
+    "no_telp": "083456789012",
+    "penanggung_jawab": [
+      {
+        "nama": "Claire Redfield",
+        "hubungan": "Rekan Kerja",
+        "no_telp": "083444444444"
+      },
+      {
+        "nama": "Barry Burton",
+        "hubungan": "Mentor",
+        "no_telp": "083555555555"
+      }
+    ],
+    "riwayat": [
+      {
+        "tanggal": "2026-02-08",
+        "diagnosa": "Asma Bronkial",
+        "tindakan": "Nebulisasi, pemberian bronkodilator",
+        "dokter": "dr. Teguh Wijaya, Sp.P"
+      },
+      {
+        "tanggal": "2025-10-30",
+        "diagnosa": "Dermatitis Alergi",
+        "tindakan": "Pemberian antihistamin dan kortikosteroid topikal",
+        "dokter": "dr. Indah Kurnia, Sp.KK"
+      },
+      {
+        "tanggal": "2025-07-14",
+        "diagnosa": "Fraktur Radius Sinistra",
+        "tindakan": "Pemasangan gips, fisioterapi",
+        "dokter": "dr. Bambang Setiawan, Sp.OT"
+      },
+      {
+        "tanggal": "2025-03-05",
+        "diagnosa": "Infeksi Saluran Kemih",
+        "tindakan": "Antibiotik 7 hari, perbanyak minum air",
+        "dokter": "dr. Fajar Nugraha, Sp.PD"
+      }
+    ]
+  },
+  {
+    "id": "P004",
+    "nama": "Matikane Tannhauser",
+    "nik": "3471022709900004",
+    "tanggal_lahir": "1990-09-27",
+    "jenis_kelamin": "Perempuan",
+    "golongan_darah": "AB+",
+    "alamat": "Jl. Gajah Mada No. 33, Yogyakarta",
+    "no_telp": "084567890123",
+    "penanggung_jawab": [
+      {
+        "nama": "Matikane Fukukitaru",
+        "hubungan": "Ibu Kandung",
+        "no_telp": "084666666666"
+      }
+    ],
+    "riwayat": [
+      {
+        "tanggal": "2026-03-01",
+        "diagnosa": "Migrain Kronik",
+        "tindakan": "Pemberian analgesik dan triptan, edukasi trigger",
+        "dokter": "dr. Yuli Santoso, Sp.S"
+      },
+      {
+        "tanggal": "2025-12-18",
+        "diagnosa": "Vertigo Perifer (BPPV)",
+        "tindakan": "Manuver Epley, terapi vestibuler",
+        "dokter": "dr. Yuli Santoso, Sp.S"
+      }
+    ]
+  },
+  {
+    "id": "P005",
+    "nama": "Gold Ship",
+    "nik": "3201230303950005",
+    "tanggal_lahir": "1995-03-03",
+    "jenis_kelamin": "Laki-laki",
+    "golongan_darah": "O-",
+    "alamat": "Jl. Pahlawan No. 99, Medan",
+    "no_telp": "085678901234",
+    "penanggung_jawab": [
+      {
+        "nama": "Fenomeno",
+        "hubungan": "Adik Kandung",
+        "no_telp": "085777777777"
+      }
+    ],
+    "riwayat": [
+      {
+        "tanggal": "2026-03-20",
+        "diagnosa": "Typhoid Fever",
+        "tindakan": "Rawat inap, antibiotik IV, diet rendah serat",
+        "dokter": "dr. Hendra Pratama, Sp.PD"
+      },
+      {
+        "tanggal": "2026-01-09",
+        "diagnosa": "Dental Caries (Gigi berlubang)",
+        "tindakan": "Tumpatan komposit, edukasi kebersihan mulut",
+        "dokter": "drg. Mira Setiawati"
+      },
+      {
+        "tanggal": "2025-08-25",
+        "diagnosa": "Konjungtivitis Viral",
+        "tindakan": "Tetes mata antiviral, kompres dingin",
+        "dokter": "dr. Putri Handayani, Sp.M"
+      }
+    ]
+  }
+]

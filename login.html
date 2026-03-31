@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Petugas — Q-CARE</title>
+  <meta name="description" content="Login untuk petugas rumah sakit yang menggunakan sistem Q-CARE." />
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Custom -->
+  <link href="assets/css/style.css" rel="stylesheet" />
+</head>
+<body class="login-page">
+
+  <div class="login-card">
+
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="login-logo-icon">🩺</div>
+      <h1 class="login-title">Q<span style="color:var(--primary)">-CARE</span></h1>
+      <p class="login-subtitle">Sistem Manajemen Pasien Rumah Sakit</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- User Type Selection -->
+    <div class="mb-4">
+      <label class="form-label-qcare">Tipe Pengguna</label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button type="button" class="user-type-btn active" id="btn-type-petugas" onclick="selectUserType('petugas')">
+          <i class="bi bi-person-badge"></i>
+          <span>Petugas</span>
+        </button>
+        <button type="button" class="user-type-btn" id="btn-type-dokter" onclick="selectUserType('dokter')">
+          <i class="bi bi-person-check"></i>
+          <span>Dokter</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="login-form" novalidate>
+      <div class="mb-4">
+        <label for="username" class="form-label-qcare">
+          <i class="bi bi-person me-1"></i><span id="label-username">Username / ID Petugas</span>
+        </label>
+        <input
+          type="text"
+          id="username"
+          class="form-control-qcare"
+          placeholder="Masukkan username..."
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="mb-2">
+        <label for="password" class="form-label-qcare">
+          <i class="bi bi-lock me-1"></i>Password
+        </label>
+        <div style="position:relative;">
+          <input
+            type="password"
+            id="password"
+            class="form-control-qcare"
+            placeholder="Masukkan password..."
+            autocomplete="current-password"
+            style="padding-right: 48px;"
+            required
+          />
+          <button type="button" id="toggle-pw" onclick="togglePassword()"
+            style="position:absolute;right:14px;top:50%;transform:translateY(-50%);
+                   background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;">
+            <i class="bi bi-eye" id="pw-icon"></i>
+          </button>
+        </div>
+        <p class="form-hint">Gunakan kredensial demo di bawah ini untuk prototype.</p>
+      </div>
+
+      <!-- Error message -->
+      <div id="login-error" class="scan-error" style="display:none;">
+        <i class="bi bi-exclamation-circle me-1"></i>
+        <span id="error-msg">Username atau password salah.</span>
+      </div>
+
+      <button type="submit" class="btn-login" id="btn-login-submit">
+        <span id="login-spinner" class="spinner-border spinner-border-sm" style="display:none;" role="status"></span>
+        <i class="bi bi-shield-lock-fill" id="login-icon"></i>
+        <span id="login-text">Masuk ke Dashboard</span>
+      </button>
+    </form>
+
+    <div class="login-divider">Demo Credentials</div>
+
+    <!-- Demo credentials -->
+    <div class="demo-creds">
+      <div class="d-flex justify-content-between mb-2">
+        <span class="label">Username</span>
+        <span class="value" id="demo-username">petugas</span>
+      </div>
+      <div class="d-flex justify-content-between mb-3">
+        <span class="label">Password</span>
+        <span class="value">qcare123</span>
+      </div>
+      <button class="btn-primary-qcare w-100 justify-content-center"
+        onclick="autofill()" id="btn-autofill" style="padding:10px 20px;font-size:0.88rem;">
+        <i class="bi bi-magic"></i>
+        Isi Otomatis (Demo)
+      </button>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="index.html" style="color:var(--text-muted);font-size:0.85rem;text-decoration:none;">
+        <i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda
+      </a>
+    </div>
+
+  </div>
+
+<!-- Scripts -->
+<style>
+  .user-type-btn {
+    background: var(--bg-card2);
+    border: 2px solid var(--border);
+    color: var(--text-muted);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+
+  .user-type-btn:hover {
+    border-color: var(--primary);
+    color: var(--text-white);
+  }
+
+  .user-type-btn.active {
+    background: var(--primary-glow);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/utils.js"></script>
+<script>
+  // Initialize theme
+  initTheme();
+  
+  // User type selection
+  let selectedUserType = 'petugas';
+
+  function selectUserType(type) {
+    selectedUserType = type;
+    document.getElementById('btn-type-petugas').classList.toggle('active', type === 'petugas');
+    document.getElementById('btn-type-dokter').classList.toggle('active', type === 'dokter');
+    
+    // Update label dan demo username
+    const labelEl = document.getElementById('label-username');
+    const demoEl = document.getElementById('demo-username');
+    
+    if (type === 'dokter') {
+      labelEl.textContent = 'Username / ID Dokter';
+      demoEl.textContent = 'dokter';
+    } else {
+      labelEl.textContent = 'Username / ID Petugas';
+      demoEl.textContent = 'petugas';
+    }
+  }
+  
+  // If already logged in, redirect to dashboard
+  if (localStorage.getItem('qcare_login')) {
+    const role = localStorage.getItem('qcare_role') || 'petugas';
+    const redirectPath = role === 'dokter' ? 'pages/doctor-dashboard.html' : 'pages/dashboard.html';
+    window.location.href = redirectPath;
+  }
+
+  function togglePassword() {
+    const pw = document.getElementById('password');
+    const icon = document.getElementById('pw-icon');
+    if (pw.type === 'password') {
+      pw.type = 'text';
+      icon.className = 'bi bi-eye-slash';
+    } else {
+      pw.type = 'password';
+      icon.className = 'bi bi-eye';
+    }
+  }
+
+  function autofill() {
+    const demoUsername = selectedUserType === 'dokter' ? 'dokter' : 'petugas';
+    document.getElementById('username').value = demoUsername;
+    document.getElementById('password').value = 'qcare123';
+    document.getElementById('username').dispatchEvent(new Event('input'));
+  }
+
+  document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    const errEl = document.getElementById('login-error');
+
+    // Loading state
+    document.getElementById('login-spinner').style.display = '';
+    document.getElementById('login-icon').style.display = 'none';
+    document.getElementById('login-text').textContent = 'Memverifikasi...';
+    document.getElementById('btn-login-submit').disabled = true;
+
+    setTimeout(() => {
+      let isValid = false;
+      let redirectPath = '';
+      let displayName = '';
+
+      // Validasi kredensial berdasarkan tipe user
+      if (selectedUserType === 'dokter' && user === 'dokter' && pass === 'qcare123') {
+        isValid = true;
+        redirectPath = 'pages/doctor-dashboard.html';
+        displayName = 'Dr. Shou Tucker';
+      } else if (selectedUserType === 'petugas' && user === 'petugas' && pass === 'qcare123') {
+        isValid = true;
+        redirectPath = 'pages/dashboard.html';
+        displayName = 'Petugas RS Demo';
+      }
+
+      if (isValid) {
+        setLogin(displayName, selectedUserType);
+        window.location.href = redirectPath;
+      } else {
+        errEl.style.display = 'block';
+        document.getElementById('error-msg').textContent = 'Username atau password salah. Gunakan kredensial demo.';
+        // Reset button
+        document.getElementById('login-spinner').style.display = 'none';
+        document.getElementById('login-icon').style.display = '';
+        document.getElementById('login-text').textContent = 'Masuk ke Dashboard';
+        document.getElementById('btn-login-submit').disabled = false;
+      }
+    }, 900);
+  });
+
+  // Hide error on input
+  ['username','password'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.getElementById('login-error').style.display = 'none';
+    });
+  });
+</script>
+</body>
+</html>
